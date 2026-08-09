@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search History & Datasets</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootswatch/5.3.3/lux/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+        }
+
+        .card {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+            border: 1px solid #334155 !important;
+        }
+
+        .text-muted {
+            color: #94a3b8 !important;
+        }
+
+        .custom-badge {
+            background-color: #0f172a !important;
+            color: #cbd5e1 !important;
+            border: 1px solid #334155 !important;
+        }
+    </style>
+</head>
+
+<body class="py-5">
+
+    <div class="container">
+        <!-- Header Section -->
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h2 class="fw-bold m-0 text-white">📂 Scraped Data Collections</h2>
+                <p class="text-muted m-0">Select a dataset to inspect extracted items or export as spreadsheet.</p>
+            </div>
+            <a href="{% url 'home' %}" class="btn btn-light shadow-sm fw-bold">
+                ➕ New Search
+            </a>
+        </div>
+
+        {% if searches %}
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for item in searches %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="fs-1 mb-2">📁</div>
+                            <h4 class="fw-bold text-white text-capitalize mb-1">{{ item.search_query }}</h4>
+                            <p class="text-muted small mb-3">SQL Dataset Entry</p>
+                        </div>
+
+                        <!-- Card Footer -->
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary">
+                            <span class="badge custom-badge px-3 py-2 fs-6 fw-normal">
+                                {{ item.total_books }} Books
+                            </span>
+
+                            <div>
+                                <a href="{% url 'export_excel' item.search_query %}"
+                                    class="btn btn-success btn-sm fw-bold me-1" title="Export as Excel">
+                                    📊 Excel
+                                </a>
+                                <a href="{% url 'search_detail' item.search_query %}"
+                                    class="btn btn-outline-light btn-sm fw-bold px-2">
+                                    View Data →
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-secondary text-center p-5 bg-dark text-white border-0">
+            <h4>No Scraped Datasets Found!</h4>
+            <a href="{% url 'home' %}" class="btn btn-light mt-2 fw-bold">Start First Search</a>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>

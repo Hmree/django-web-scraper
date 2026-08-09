@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ query }} - Book Dataset</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootswatch/5.3.3/lux/bootstrap.min.css" rel="stylesheet">
+    <style>
+    body {
+        background-color: #0f172a !important;
+        color: #f8fafc !important;
+    }
+
+    /* Kart Arka Planı */
+    .card {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+    }
+
+    /* Tablonun Tamamının Koyu Temaya Uyarlanması */
+    .table {
+        --bs-table-bg: transparent !important;
+        --bs-table-color: #f8fafc !important;
+        --bs-table-hover-bg: #334155 !important; /* Mouse ile üzerine gelindiğindeki renk */
+        --bs-table-hover-color: #ffffff !important;
+        color: #f8fafc !important;
+        border-color: #334155 !important;
+    }
+
+    /* Tablo Hücrelerinin Beyaz Kalmasını Engelleme */
+    .table td, .table th {
+        background-color: transparent !important;
+        color: #f8fafc !important;
+    }
+
+    /* Tablo Başlığı */
+    .table-dark {
+        --bs-table-bg: #0f172a !important;
+    }
+</style>
+</head>
+<body class="py-5">
+
+    <div class="container">
+        <!-- Header & Controls -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <a href="{% url 'results' %}" class="text-decoration-none text-muted mb-2 d-inline-block">← Back to Datasets</a>
+                <h2 class="fw-bold m-0 text-capitalize text-white">📁 Dataset: "{{ query }}"</h2>
+            </div>
+            
+            <div>
+                <a href="{% url 'export_excel' query %}" class="btn btn-success btn-lg fw-bold shadow-sm me-2">
+                    📗 Export Excel
+                </a>
+                <span class="badge bg-dark border border-secondary fs-5 px-3 py-2 text-light align-middle">
+                    {{ books|length }} Items
+                </span>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="card shadow-sm border-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th style="width: 10%" class="text-center">Rank</th>
+                            <th style="width: 70%">Book Title</th>
+                            <th style="width: 20%" class="text-end pe-4">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for book in books %}
+                        <tr>
+                            <td class="text-center text-muted fw-bold">{{ book.rank_number }}</td>
+                            <td class="fw-semibold text-light">{{ book.book_title }}</td>
+                            <td class="text-end pe-4">
+                                <span class="badge bg-success px-3 py-2 fs-6">{{ book.price }}</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

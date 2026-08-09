@@ -1,0 +1,19 @@
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Database
+*.sqlite3
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# VS Code / IDE Settings
+.vscode/
+.idea/
+
+# Windows junk
+Thumbs.db
