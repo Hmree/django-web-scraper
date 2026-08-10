@@ -28,7 +28,7 @@ A full-stack web application built with Django and Selenium that dynamically scr
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/YOUR_USERNAME/django-web-scraper.git](https://github.com/YOUR_USERNAME/django-web-scraper.git)
+git clone [https://github.com/Hmree/django-web-scraper.git](https://github.com/Hmree/django-web-scraper.git)
 cd django-web-scraper
 
 ```
